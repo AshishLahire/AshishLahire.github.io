@@ -208,6 +208,9 @@
   .quote { text-align:center; padding:56px 22px; border-top:1px solid var(--text); background:var(--card); }
   .quote blockquote { max-width:900px; margin:0 auto; font:italic clamp(22px,3vw,34px)/1.4 "Playfair Display",Georgia,serif; color:var(--accent); }
   .quote figcaption { margin-top:14px; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+  .demo { margin-top:22px; }
+  .demo iframe { display:block; width:100%; max-width:760px; aspect-ratio:16/9; border:1px solid var(--text); margin-bottom:14px; }
+  .demo .btn { display:inline-block; }
 </style>
 </head>
 <body>
@@ -332,6 +335,10 @@
             <dt>What we built</dt><dd>A system that reads these documents offline, without cloud AI, and cross-checks values, weights, packages, parties, ports and dates. It looks for signs of tampering and screens for sanctions and trade-rule risks. Exporters upload through their own portal; customs officers review, hold or clear shipments, with actions recorded in an audit log.</dd>
             <dt>Result</dt><dd>A working demo from upload to officer decision, with the reason behind each flag. In a sample test it caught an invoice $20,800 over the letter of credit limit and a 20-package mismatch. Anything it cannot read is marked “Not checked” instead of being passed.</dd>
           </dl>
+          <div class="demo">
+            <iframe src="https://drive.google.com/file/d/1dF3Ho58P8cIAXkO6O019uflzXzVChJfH/preview" title="TradeVerify AI demo video" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            <a class="btn primary" href="https://drive.google.com/file/d/1dF3Ho58P8cIAXkO6O019uflzXzVChJfH/view" target="_blank" rel="noopener">&#9654; Watch the demo</a>
+          </div>
           <ol class="flow" aria-label="How it works"><li>4 trade documents</li><li>OCR</li><li>Embeddings</li><li>12-point check</li><li>Flags for review</li></ol>
           <ul class="tags" aria-label="Tech"><li>Python</li><li>FastAPI</li><li>OCR</li><li>Sentence Transformers</li><li>BM25</li><li>PostgreSQL</li></ul>
         </article>
