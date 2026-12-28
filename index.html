@@ -210,6 +210,28 @@
   .quote figcaption { margin-top:14px; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
   .demo { margin-top:22px; }
   .demo .btn { display:inline-block; }
+
+  .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+  button.btn { cursor:pointer; font-family:inherit; }
+  .detail { width:min(880px,94vw); max-height:90vh; margin:auto; padding:34px clamp(18px,4vw,44px); border:1px solid var(--text); background:var(--bg); color:var(--text); overscroll-behavior:contain; }
+  .detail::backdrop { background:rgba(28,21,19,.65); }
+  .detail[open] { animation:pop .25s ease-out; }
+  @keyframes pop { from { opacity:0; transform:translateY(18px); } }
+  body:has(.detail[open]) { overflow:hidden; }
+  .detail form { position:sticky; top:0; z-index:2; display:flex; justify-content:flex-end; height:0; }
+  .detail .close { width:38px; height:38px; font-size:24px; line-height:1; cursor:pointer; border:1px solid var(--text); background:var(--card); color:var(--text); }
+  .detail h3 { padding-right:48px; font-size:clamp(24px,4vw,32px); }
+  .detail h4 { margin:28px 0 14px; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--line); padding-bottom:6px; }
+  .detail .btn { display:inline-block; margin-top:22px; }
+  .chart { display:flex; flex-direction:column; align-items:center; }
+  .stage { display:flex; justify-content:center; gap:12px; width:100%; }
+  .stage + .stage { position:relative; margin-top:34px; }
+  .stage + .stage::before { content:"\2193"; position:absolute; top:-31px; left:50%; transform:translateX(-50%); font-size:21px; color:var(--accent); }
+  .node { flex:1; max-width:420px; text-align:center; padding:11px 12px; background:var(--card); border:1px solid var(--line); border-top:3px solid var(--accent); }
+  .node b { display:block; font-size:15px; line-height:1.35; }
+  .node span { display:block; font-size:13px; line-height:1.45; color:var(--muted); margin-top:3px; }
+  @media (max-width:620px) { .stage { flex-direction:column; align-items:stretch; } .node { max-width:none; } }
+  @media (prefers-reduced-motion:reduce) { .detail[open] { animation:none; } }
 </style>
 </head>
 <body>
@@ -329,15 +351,8 @@
           <h3>TradeVerify AI: Trade Document Verification</h3>
           <div class="meta">Team Lead · Winning team, FedEx SMART Center, IIT Madras</div>
           <figure><svg class="art" viewBox="0 0 640 150" role="img" aria-label="Four trade documents being scanned, with one mismatch flagged"><rect class="ink" x="30" y="22" width="115" height="88" rx="6"/><line class="ink" x1="44" y1="40" x2="131" y2="40"/><line class="ink" x1="44" y1="56" x2="131" y2="56"/><line class="ink" x1="44" y1="72" x2="131" y2="72"/><line class="ink" x1="44" y1="88" x2="131" y2="88"/><text x="87" y="132" text-anchor="middle">Invoice</text><rect class="ink" x="185" y="22" width="115" height="88" rx="6"/><line class="ink" x1="199" y1="40" x2="286" y2="40"/><line class="ink" x1="199" y1="56" x2="286" y2="56"/><line class="ink" x1="199" y1="72" x2="286" y2="72"/><line class="ink" x1="199" y1="88" x2="286" y2="88"/><text x="242" y="132" text-anchor="middle">Packing list</text><rect class="ink" x="340" y="22" width="115" height="88" rx="6"/><line class="ink" x1="354" y1="40" x2="441" y2="40"/><line class="ink" x1="354" y1="56" x2="441" y2="56"/><line class="ink" x1="354" y1="72" x2="441" y2="72"/><line class="ink" x1="354" y1="88" x2="441" y2="88"/><text x="397" y="132" text-anchor="middle">Bill of lading</text><rect class="ink" x="495" y="22" width="115" height="88" rx="6"/><line class="ink" x1="509" y1="40" x2="596" y2="40"/><line class="ink" x1="509" y1="56" x2="596" y2="56"/><line class="ink" x1="509" y1="72" x2="596" y2="72"/><line class="ink" x1="509" y1="88" x2="596" y2="88"/><text x="552" y="132" text-anchor="middle">Letter of credit</text><line x1="0" x2="0" y1="14" y2="118" stroke="#8b1e2d" stroke-width="3"><animate attributeName="x1" values="20;620;20" dur="7s" begin="0s" repeatCount="indefinite"/><animate attributeName="x2" values="20;620;20" dur="7s" begin="0s" repeatCount="indefinite"/></line><circle class="hot" cx="455" cy="72" r="7"><animate attributeName="r" values="4;10;4" dur="1.6s" begin="0s" repeatCount="indefinite"/></circle></svg></figure>
-          <dl class="story">
-            <dt>Problem</dt><dd>Every export shipment comes with an invoice, packing list, bill of lading and letter of credit, prepared by different parties. Checking them by hand is slow, and altered amounts, mismatched quantities or restricted destinations are easy to miss.</dd>
-            <dt>What we built</dt><dd>A system that reads these documents offline, without cloud AI, and cross-checks values, weights, packages, parties, ports and dates. It looks for signs of tampering and screens for sanctions and trade-rule risks. Exporters upload through their own portal; customs officers review, hold or clear shipments, with actions recorded in an audit log.</dd>
-            <dt>Result</dt><dd>A working demo from upload to officer decision, with the reason behind each flag. In a sample test it caught an invoice $20,800 over the letter of credit limit and a 20-package mismatch. Anything it cannot read is marked “Not checked” instead of being passed.</dd>
-          </dl>
-          <div class="demo">
-            <a class="btn primary" href="https://drive.google.com/file/d/1dF3Ho58P8cIAXkO6O019uflzXzVChJfH/view" target="_blank" rel="noopener">&#9654; Watch the demo</a>
-          </div>
-          <ol class="flow" aria-label="How it works"><li>4 trade documents</li><li>OCR</li><li>Embeddings</li><li>12-point check</li><li>Flags for review</li></ol>
+          <p class="summary">Checks export documents against each other and flags problems for customs officers.</p>
+          <div class="actions"><button type="button" class="btn primary" data-open="d-tradeverify">View details &rarr;</button><a class="btn" href="https://drive.google.com/file/d/1dF3Ho58P8cIAXkO6O019uflzXzVChJfH/view" target="_blank" rel="noopener">&#9654; Watch the demo</a></div>
           <ul class="tags" aria-label="Tech"><li>Python</li><li>FastAPI</li><li>OCR</li><li>Sentence Transformers</li><li>BM25</li><li>PostgreSQL</li></ul>
         </article>
 
@@ -345,12 +360,8 @@
           <h3>LastMile AI: Nutrition Supply Chain Platform</h3>
           <div class="meta">Team Lead · Top 3 Startups, Government of Andhra Pradesh</div>
           <figure><svg class="art" viewBox="0 0 640 150" role="img" aria-label="A delivery moving along a route with one centre at risk of delay"><path class="ink" d="M50 100 C130 20 200 130 290 80 S450 30 590 90" stroke-dasharray="6 6"/><rect class="dot" x="43" y="93" width="14" height="14" rx="3"/><rect class="dot" x="168" y="70" width="14" height="14" rx="3"/><rect class="dot" x="283" y="73" width="14" height="14" rx="3"/><rect class="dot" x="428" y="45" width="14" height="14" rx="3"/><rect class="dot" x="583" y="83" width="14" height="14" rx="3"/><circle class="hot" cx="435" cy="52" r="12" fill-opacity=".3"><animate attributeName="r" values="9;20;9" dur="2s" begin="0s" repeatCount="indefinite"/></circle><circle class="hot" r="8"><animateMotion path="M50 100 C130 20 200 130 290 80 S450 30 590 90" dur="8s" begin="0s" repeatCount="indefinite"/></circle><text x="30" y="135">Warehouse</text><text x="435" y="24" text-anchor="middle">delay risk</text><text x="610" y="135" text-anchor="end">Anganwadi centre</text></svg></figure>
-          <dl class="story">
-            <dt>Problem</dt><dd>The Andhra Pradesh Women Development &amp; Child Welfare Department had no single view of whether food supplies were reaching its 55,000+ Anganwadi centres on time and in full.</dd>
-            <dt>What I did</dt><dd>Integrated four official datasets; built supply tracking from state to centre, stock run-out alerts, receipt confirmation and pay-on-proof; added an XGBoost delay-prediction model (accuracy improved from 65.9% to 69.9%), live vehicle tracking and a Telugu app for workers; and cut most page loads to 1–2 seconds.</dd>
-            <dt>Result</dt><dd>A working proof of concept on the department’s data (55,634 centres, about 8 lakh shipments) that shows where supplies are stuck, which centres are out of stock and which suppliers are underperforming.</dd>
-          </dl>
-          <ol class="flow" aria-label="How it works"><li>Location data</li><li>Validation</li><li>Delay risk and demand</li><li>Route plan</li></ol>
+          <p class="summary">Shows whether food supplies are reaching Anganwadi centres on time and in full.</p>
+          <div class="actions"><button type="button" class="btn primary" data-open="d-lastmile">View details &rarr;</button></div>
           <ul class="tags" aria-label="Tech"><li>Python</li><li>FastAPI</li><li>GeoPandas</li><li>XGBoost</li><li>Scikit-Learn</li><li>PostgreSQL</li></ul>
         </article>
 
@@ -358,37 +369,26 @@
           <h3>Pramaan: Multilingual Fake-Notice Verification</h3>
           <div class="meta">Team Lead · Nasscom × Fujitsu Research India challenge</div>
           <figure><svg class="art" viewBox="0 0 640 150" role="img" aria-label="A new message being matched to the closest known scams"><circle class="dot" cx="360" cy="40" r="4" fill-opacity=".45"/><circle class="dot" cx="392" cy="62" r="4" fill-opacity=".45"/><circle class="dot" cx="418" cy="34" r="4" fill-opacity=".45"/><circle class="dot" cx="380" cy="92" r="4" fill-opacity=".45"/><circle class="dot" cx="445" cy="75" r="4" fill-opacity=".45"/><circle class="dot" cx="350" cy="70" r="4" fill-opacity=".45"/><circle class="dot" cx="520" cy="110" r="4" fill-opacity=".45"/><circle class="dot" cx="548" cy="88" r="4" fill-opacity=".45"/><circle class="dot" cx="570" cy="118" r="4" fill-opacity=".45"/><circle class="dot" cx="505" cy="125" r="4" fill-opacity=".45"/><circle class="dot" cx="250" cy="115" r="4" fill-opacity=".45"/><circle class="dot" cx="225" cy="95" r="4" fill-opacity=".45"/><circle class="dot" cx="600" cy="40" r="4" fill-opacity=".45"/><circle class="dot" cx="575" cy="30" r="4" fill-opacity=".45"/><line class="path" x1="110" y1="75" x2="360" y2="40" stroke-opacity="0"><animate attributeName="stroke-opacity" values="0;0;.8;0" dur="5s" begin="0.0s" repeatCount="indefinite"/></line><line class="path" x1="110" y1="75" x2="392" y2="62" stroke-opacity="0"><animate attributeName="stroke-opacity" values="0;0;.8;0" dur="5s" begin="0.3s" repeatCount="indefinite"/></line><line class="path" x1="110" y1="75" x2="350" y2="70" stroke-opacity="0"><animate attributeName="stroke-opacity" values="0;0;.8;0" dur="5s" begin="0.6s" repeatCount="indefinite"/></line><circle class="hot" cx="110" cy="75" r="9"><animate attributeName="r" values="7;11;7" dur="2s" begin="0s" repeatCount="indefinite"/></circle><text x="110" y="108" text-anchor="middle">new message</text><text x="400" y="132" text-anchor="middle">closest known scam</text></svg></figure>
-          <dl class="story">
-            <dt>Problem</dt><dd>Fake government notices, job offers and “digital arrest” messages spread on WhatsApp in many Indian languages, and the same scams keep returning in new words.</dd>
-            <dt>What we built</dt><dd>A tool that checks a document, message or voice note against PIB fact-checks and official circulars and looks for signs of forgery. It explains its verdict with evidence, replies in 12 languages and says “unverified” when the evidence is not decisive.</dd>
-            <dt>Result</dt><dd>In tests, it matched 79 of 105 fake claims (75%) across 7 languages to the right known scam, and wrongly flagged none of 15 true claims. A working prototype, not yet piloted.</dd>
-          </dl>
-          <ol class="flow" aria-label="How it works"><li>Notice or voice note</li><li>OCR / speech-to-text</li><li>Forensic rules</li><li>Hybrid search</li><li>Verdict</li></ol>
+          <p class="summary">Checks whether a government notice, message or voice note is genuine or fake.</p>
+          <div class="actions"><button type="button" class="btn primary" data-open="d-pramaan">View details &rarr;</button></div>
           <ul class="tags" aria-label="Tech"><li>Python</li><li>FastAPI</li><li>React</li><li>Gemini</li><li>Ollama</li><li>Whisper</li><li>HDBSCAN</li></ul>
         </article>
 
         <article class="card">
           <h3>Contactless Fingerprint Authentication (UIDAI)</h3>
+          
           <figure><svg class="art" viewBox="0 0 640 150" role="img" aria-label="A fingerprint being scanned"><path class="path" d="M308 140 C308 121 332 121 332 140" stroke-opacity=".7"/><path class="path" d="M292 140 C292 96 348 96 348 140" stroke-opacity=".7"/><path class="path" d="M276 140 C276 71 364 71 364 140" stroke-opacity=".7"/><path class="path" d="M260 140 C260 47 380 47 380 140" stroke-opacity=".7"/><path class="path" d="M244 140 C244 22 396 22 396 140" stroke-opacity=".7"/><path class="path" d="M228 140 C228 -2 412 -2 412 140" stroke-opacity=".7"/><line x1="200" x2="440" y1="20" y2="20" stroke="#b7791f" stroke-width="3"><animate attributeName="y1" values="14;138;14" dur="4s" begin="0s" repeatCount="indefinite"/><animate attributeName="y2" values="14;138;14" dur="4s" begin="0s" repeatCount="indefinite"/></line><text x="180" y="80" text-anchor="end">blur, brightness, glare</text><text x="460" y="80">ISO template</text></svg></figure>
-          <p class="summary">A solution that turns a smartphone camera into a secure, spoof-resistant fingerprint reader.</p>
-          <ul class="bullets">
-            <li>Built a quality-check tool scoring fingerprint images for blur, brightness and glare.</li>
-            <li>Compared contact and contactless fingerprints using SSIM, ORB and SIFT.</li>
-            <li>Implemented ISO/IEC 19794-4 template export and contact-fingerprint preprocessing.</li>
-          </ul>
-          <ol class="flow" aria-label="How it works"><li>Phone camera</li><li>Quality check</li><li>Preprocessing</li><li>ISO template</li></ol>
+          <p class="summary">Turns a smartphone camera into a fingerprint reader.</p>
+          <div class="actions"><button type="button" class="btn primary" data-open="d-fingerprint">View details &rarr;</button></div>
           <ul class="tags" aria-label="Tech"><li>Python</li><li>OpenCV</li><li>Streamlit</li></ul>
         </article>
 
         <article class="card">
           <h3>Maritime Cargo Forecasting Platform</h3>
+          
           <figure><svg class="art" viewBox="0 0 640 150" role="img" aria-label="Past cargo volume followed by a forecast"><path class="ink" d="M390 15 V130"/><path class="path" d="M30 105 L70 80 L110 96 L150 62 L190 85 L230 55 L270 76 L310 48 L350 66 L390 45"/><path d="M390 45 C440 30 520 30 610 14 L610 82 C520 78 440 62 390 45 Z" fill="#b7791f" fill-opacity=".14"/><path d="M390 45 L430 60 L470 38 L510 56 L550 34 L610 46" fill="none" stroke="#b7791f" stroke-width="2.5" stroke-dasharray="7 6"><animate attributeName="stroke-dashoffset" values="26;0" dur="1.4s" begin="0s" repeatCount="indefinite"/></path><circle class="hot" r="6"><animateMotion path="M30 105 L70 80 L110 96 L150 62 L190 85 L230 55 L270 76 L310 48 L350 66 L390 45 L430 60 L470 38 L510 56 L550 34 L610 46" dur="8s" begin="0s" repeatCount="indefinite"/></circle><text x="30" y="135">past cargo</text><text x="610" y="135" text-anchor="end">forecast</text></svg></figure>
-          <p class="summary">A multi-agent AI platform that helps ports forecast cargo demand and track vessels.</p>
-          <ul class="bullets">
-            <li>LangGraph multi-agent system for vessel tracking, cargo forecasting and anomaly alerts.</li>
-            <li>Forecasting with TFT, PatchTST, XGBoost and Prophet on live AIS, weather and commodity data.</li>
-          </ul>
-          <ol class="flow" aria-label="How it works"><li>AIS, weather, commodity data</li><li>Agents</li><li>Forecast</li><li>Alerts</li></ol>
+          <p class="summary">Helps ports forecast cargo demand and track vessels.</p>
+          <div class="actions"><button type="button" class="btn primary" data-open="d-maritime">View details &rarr;</button></div>
           <ul class="tags" aria-label="Tech"><li>Python</li><li>LangGraph</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li></ul>
         </article>
       </div>
@@ -515,6 +515,112 @@
     else if (!back && n === words[w].length) { back = true; wait = 1800; }
     setTimeout(type, wait);
   })();
+})();
+</script>
+<dialog class="detail" id="d-tradeverify" aria-labelledby="t-tradeverify">
+  <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+  <h3 id="t-tradeverify">TradeVerify AI: Trade Document Verification</h3>
+  <div class="meta">Team Lead · Winning team, FedEx SMART Center, IIT Madras</div>
+  <h4>Problem statement</h4>
+  <p>Every export shipment comes with an invoice, packing list, bill of lading and letter of credit, prepared by different parties. Checking them by hand is slow, and altered amounts, mismatched quantities or restricted destinations are easy to miss.</p>
+  <h4>How it works</h4>
+  <div class="chart"><div class="stage"><div class="node"><b>Exporter portal</b><span>Invoice, packing list, bill of lading, letter of credit</span></div></div><div class="stage"><div class="node"><b>Offline reading</b><span>OCR, without cloud AI</span></div></div><div class="stage"><div class="node"><b>Cross-check</b><span>Values, weights, packages, parties, ports, dates</span></div><div class="node"><b>Tampering</b><span>Signs of altered documents</span></div><div class="node"><b>Screening</b><span>Sanctions and trade-rule risks</span></div></div><div class="stage"><div class="node"><b>Flags with reasons</b><span>Unreadable items are marked “Not checked”</span></div></div><div class="stage"><div class="node"><b>Customs officer</b><span>Reviews, holds or clears the shipment</span></div></div><div class="stage"><div class="node"><b>Audit log</b><span>Records officer actions</span></div></div></div>
+  <h4>Our solution</h4>
+  <p>A system that reads these documents offline, without cloud AI, and cross-checks values, weights, packages, parties, ports and dates. It looks for signs of tampering and screens for sanctions and trade-rule risks. Exporters upload through their own portal; customs officers review, hold or clear shipments, with actions recorded in an audit log.</p>
+  <h4>Key features</h4>
+  <ul class="bullets"><li>12-point reconciliation across the invoice, packing list, bill of lading and letter of credit.</li><li>Detects document tampering, cargo mismatches, dangerous-goods misclassification and route anomalies.</li><li>Separate exporter and customs portals with role-based access, and rate-limited payments.</li><li>Every flag comes with its reason, and officer actions are recorded in an audit log.</li></ul>
+  <h4>Result</h4>
+  <p>A working demo from upload to officer decision, with the reason behind each flag. In a sample test it caught an invoice $20,800 over the letter of credit limit and a 20-package mismatch. Anything it cannot read is marked “Not checked” instead of being passed.</p>
+  <h4>My role</h4>
+  <p>Team Lead. Our team was among the winners at the IIT Madras FedEx SMART Center Demo Day.</p>
+  <h4>Tech used</h4>
+  <ul class="tags" aria-label="Tech"><li>Python</li><li>FastAPI</li><li>OCR</li><li>Sentence Transformers</li><li>BM25</li><li>PostgreSQL</li></ul>
+  <a class="btn primary" href="https://drive.google.com/file/d/1dF3Ho58P8cIAXkO6O019uflzXzVChJfH/view" target="_blank" rel="noopener">&#9654; Watch the demo</a>
+</dialog>
+<dialog class="detail" id="d-lastmile" aria-labelledby="t-lastmile">
+  <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+  <h3 id="t-lastmile">LastMile AI: Nutrition Supply Chain Platform</h3>
+  <div class="meta">Team Lead · Top 3 Startups, Government of Andhra Pradesh</div>
+  <h4>Problem statement</h4>
+  <p>The Andhra Pradesh Women Development &amp; Child Welfare Department had no single view of whether food supplies were reaching its 55,000+ Anganwadi centres on time and in full.</p>
+  <h4>How it works</h4>
+  <div class="chart"><div class="stage"><div class="node"><b>Department data</b><span>Centre master, supplier and vehicle file, BS Kit and egg inventory logs</span></div></div><div class="stage"><div class="node"><b>One integrated view</b><span>State down to each centre</span></div></div><div class="stage"><div class="node"><b>Stock monitoring</b><span>Days of stock left, run-out alerts</span></div><div class="node"><b>Delay prediction</b><span>XGBoost flags risky shipments</span></div><div class="node"><b>Live tracking</b><span>GPS for delivery vehicles</span></div></div><div class="stage"><div class="node"><b>Receipt confirmation</b><span>Telugu worker app and driver handshake code</span></div></div><div class="stage"><div class="node"><b>Pay-on-Proof</b><span>Suppliers paid for what actually arrived</span></div></div></div>
+  <h4>Our solution</h4>
+  <p>Integrated four official datasets; built supply tracking from state to centre, stock run-out alerts, receipt confirmation and pay-on-proof; added an XGBoost delay-prediction model (accuracy improved from 65.9% to 69.9%), live vehicle tracking and a Telugu app for workers; and cut most page loads to 1–2 seconds.</p>
+  <h4>Key features</h4>
+  <ul class="bullets"><li>Geospatial data pipeline with coordinate validation, confidence scoring and data-provenance tracking.</li><li>Delay-risk scoring and demand forecasting.</li><li>Delivery routing that accounts for terrain, weather and vehicle capacity.</li><li>Stock run-out alerts, receipt confirmation, pay-on-proof, live vehicle tracking and a Telugu worker app.</li></ul>
+  <h4>Result</h4>
+  <p>A working proof of concept on the department’s data (55,634 centres, about 8 lakh shipments) that shows where supplies are stuck, which centres are out of stock and which suppliers are underperforming.</p>
+  <h4>My role</h4>
+  <p>Team Lead. Selected among the Top 3 Startups, Government of Andhra Pradesh (IndiaAI 2026).</p>
+  <h4>Tech used</h4>
+  <ul class="tags" aria-label="Tech"><li>Python</li><li>FastAPI</li><li>GeoPandas</li><li>XGBoost</li><li>Scikit-Learn</li><li>PostgreSQL</li></ul>
+  
+</dialog>
+<dialog class="detail" id="d-pramaan" aria-labelledby="t-pramaan">
+  <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+  <h3 id="t-pramaan">Pramaan: Multilingual Fake-Notice Verification</h3>
+  <div class="meta">Team Lead · Nasscom × Fujitsu Research India challenge</div>
+  <h4>Problem statement</h4>
+  <p>Fake government notices, job offers and “digital arrest” messages spread on WhatsApp in many Indian languages, and the same scams keep returning in new words.</p>
+  <h4>How it works</h4>
+  <div class="chart"><div class="stage"><div class="node"><b>Document or image</b><span>Read with OCR</span></div><div class="node"><b>Message</b><span>Text in Indian languages</span></div><div class="node"><b>Voice note</b><span>Speech-to-text</span></div></div><div class="stage"><div class="node"><b>Forensic rules</b><span>Signs of forgery and scam patterns</span></div><div class="node"><b>Hybrid search</b><span>BM25 and embeddings over fact-checks and circulars</span></div></div><div class="stage"><div class="node"><b>Verdict with evidence</b><span>Says “unverified” if evidence is not decisive</span></div></div><div class="stage"><div class="node"><b>Analyst queue</b><span>Human review</span></div><div class="node"><b>Early warning</b><span>Rising scam topics</span></div><div class="node"><b>Scam feed</b><span>UPI IDs, phone numbers, websites</span></div></div></div>
+  <h4>Our solution</h4>
+  <p>A tool that checks a document, message or voice note against PIB fact-checks and official circulars and looks for signs of forgery. It explains its verdict with evidence, replies in 12 languages and says “unverified” when the evidence is not decisive.</p>
+  <h4>Key features</h4>
+  <ul class="bullets"><li>Rule-based forensic checks combined with hybrid search over about 2,000 PIB fact-checks and official circulars.</li><li>Reads images with OCR and voice notes with Whisper, with an offline mode.</li><li>Analyst review queue and early warning for rising scam topics.</li><li>Feed of scam UPI IDs, phone numbers and websites, and a partner API.</li></ul>
+  <h4>Result</h4>
+  <p>In tests, it matched 79 of 105 fake claims (75%) across 7 languages to the right known scam, and wrongly flagged none of 15 true claims. A working prototype, not yet piloted.</p>
+  <h4>My role</h4>
+  <p>Team Lead, Nasscom × Fujitsu Research India challenge.</p>
+  <h4>Tech used</h4>
+  <ul class="tags" aria-label="Tech"><li>Python</li><li>FastAPI</li><li>React</li><li>Gemini</li><li>Ollama</li><li>Whisper</li><li>HDBSCAN</li></ul>
+  
+</dialog>
+<dialog class="detail" id="d-fingerprint" aria-labelledby="t-fingerprint">
+  <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+  <h3 id="t-fingerprint">Contactless Fingerprint Authentication (UIDAI)</h3>
+  
+  <h4>Problem statement</h4>
+  <p>Fingerprint authentication usually needs a dedicated scanner. Using a phone camera instead is harder: photos can be blurred, badly lit or affected by glare, they look different from scanner prints, and the system must resist spoofing.</p>
+  <h4>How it works</h4>
+  <div class="chart"><div class="stage"><div class="node"><b>Phone camera</b><span>Captures the finger</span></div></div><div class="stage"><div class="node"><b>Quality check</b><span>Blur, brightness and glare</span></div></div><div class="stage"><div class="node"><b>Preprocessing</b><span>Prepares the fingerprint image</span></div></div><div class="stage"><div class="node"><b>Comparison</b><span>Contact vs contactless with SSIM, ORB, SIFT</span></div><div class="node"><b>Template export</b><span>ISO/IEC 19794-4</span></div></div></div>
+  <h4>Our solution</h4>
+  <p>A solution that uses a smartphone camera as a fingerprint reader. It checks image quality first, prepares the image, compares contactless with contact prints and exports a standard template.</p>
+  <h4>Key features</h4>
+  <ul class="bullets"><li>Quality scoring for blur, brightness and glare.</li><li>Contact and contactless comparison using SSIM, ORB and SIFT.</li><li>ISO/IEC 19794-4 template export and contact-fingerprint preprocessing.</li></ul>
+  <h4>Result</h4>
+  <p>Pitched contactless fingerprint authentication to a jury of 25 CXOs at ApexCXO Connect, Mumbai (Dec 2026).</p>
+  <h4>My role</h4>
+  <p>Built the quality-check tool, image preprocessing and template export.</p>
+  <h4>Tech used</h4>
+  <ul class="tags" aria-label="Tech"><li>Python</li><li>OpenCV</li><li>Streamlit</li></ul>
+  
+</dialog>
+<dialog class="detail" id="d-maritime" aria-labelledby="t-maritime">
+  <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+  <h3 id="t-maritime">Maritime Cargo Forecasting Platform</h3>
+  
+  <h4>Problem statement</h4>
+  <p>Ports need to plan for incoming cargo, but vessel movements, weather and commodity trends sit in different sources and keep changing. That makes demand hard to forecast and unusual activity easy to miss.</p>
+  <h4>How it works</h4>
+  <div class="chart"><div class="stage"><div class="node"><b>AIS</b><span>Vessel positions</span></div><div class="node"><b>Weather</b><span>Live conditions</span></div><div class="node"><b>Commodity data</b><span>Market signals</span></div></div><div class="stage"><div class="node"><b>LangGraph multi-agent system</b><span>Coordinates the work</span></div></div><div class="stage"><div class="node"><b>Vessel tracking</b><span>Where ships are</span></div><div class="node"><b>Cargo forecasting</b><span>TFT, PatchTST, XGBoost, Prophet</span></div><div class="node"><b>Anomaly alerts</b><span>Unusual activity</span></div></div></div>
+  <h4>Our solution</h4>
+  <p>A multi-agent AI platform that brings these sources together to forecast cargo demand, track vessels and raise alerts.</p>
+  <h4>Key features</h4>
+  <ul class="bullets"><li>LangGraph agents for vessel tracking, cargo forecasting and anomaly alerts.</li><li>Forecasting with TFT, PatchTST, XGBoost and Prophet.</li><li>Uses live AIS, weather and commodity data.</li></ul>
+  <h4>My role</h4>
+  <p>Built the LangGraph multi-agent platform.</p>
+  <h4>Tech used</h4>
+  <ul class="tags" aria-label="Tech"><li>Python</li><li>LangGraph</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li></ul>
+  
+</dialog>
+<script>
+(function () {
+  function open(id) { var d = document.getElementById(id); if (d && d.showModal && !d.open) { d.showModal(); d.scrollTop = 0; } }
+  document.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', function () { open(b.getAttribute('data-open')); }); });
+  document.querySelectorAll('dialog.detail').forEach(function (d) { d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); });
+  if (location.hash.indexOf('#d-') === 0) open(location.hash.slice(1));
 })();
 </script>
 </body>
