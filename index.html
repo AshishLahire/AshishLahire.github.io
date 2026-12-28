@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashish Lahire · AI/ML Engineer</title>
+<meta name="description" content="Ashish Lahire, AI/ML engineer building end-to-end AI systems, from data pipelines and ML models to production backends.">
+<style>
+  :root { --bg:#f4eddf; --card:#fbf6ec; --text:#1c1513; --muted:#6b5f58; --line:#d8ccb8; --accent:#8b1e2d; --warm:#b7791f; --soft:#f1dfd8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; scroll-padding-top:76px; }
+  body { font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--text); overflow-wrap:anywhere;
+    background:var(--bg) linear-gradient(transparent 1px,transparent 1px) 0 0/28px 28px; }
+  h1,h2,h3,.stats b { font-family:Cambria,Georgia,serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:920px; margin:0 auto; padding:0 22px; }
+  header { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav { display:flex; align-items:center; justify-content:space-between; gap:16px; height:60px; }
+  nav .name { font:700 18px Cambria,Georgia,serif; color:var(--text); text-decoration:none; white-space:nowrap; }
+  nav ul { display:flex; gap:16px; list-style:none; overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
+  nav ul a { color:var(--muted); text-decoration:none; font-size:14px; }
+  nav ul a:hover { color:var(--accent); }
+
+  .band { position:relative; overflow:hidden; border-bottom:1px solid var(--line); }
+  .band-bg { position:absolute; inset:0; width:100%; height:100%; }
+  .hero { position:relative; display:flex; align-items:center; gap:48px; padding:84px 22px 76px; }
+  .hero-text { flex:1; min-width:0; }
+  h1 { font-size:clamp(40px,8vw,66px); line-height:1.08; letter-spacing:-.02em; }
+  .role { font-size:clamp(19px,4vw,24px); color:var(--accent); font-weight:600; margin:8px 0 18px; }
+  .lead { font-size:19px; max-width:600px; }
+  .highlight { color:var(--muted); max-width:600px; margin-top:12px; }
+  .photo { width:260px; height:300px; flex:none; object-fit:cover; border-radius:140px 140px 14px 14px; border:6px solid var(--card); box-shadow:0 14px 34px rgba(28,21,19,.16); }
+  .buttons { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+  .btn { padding:11px 22px; border-radius:40px; text-decoration:none; font-weight:600; font-size:15px; border:1px solid var(--text); color:var(--text); background:var(--card); }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn:hover { border-color:var(--warm); }
+
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; list-style:none; padding-top:30px; padding-bottom:30px; }
+  .stats li { border-top:3px solid var(--accent); padding-top:10px; color:var(--muted); font-size:14px; line-height:1.4; }
+  .stats b { display:block; font-size:32px; color:var(--text); }
+
+  main { counter-reset:sec; }
+  section { padding:56px 0; border-top:1px solid var(--line); }
+  h2 { font-size:30px; margin-bottom:26px; }
+  h2::before { counter-increment:sec; content:"\00A7 " counter(sec); color:var(--warm); font-size:18px; margin-right:12px; }
+  h3 { font-size:21px; line-height:1.3; }
+  p + p { margin-top:14px; }
+  .facts { list-style:none; margin-top:28px; display:grid; gap:0 26px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+  .facts li { border-bottom:1px solid var(--line); padding:10px 0; font-size:15px; }
+  .split { display:grid; grid-template-columns:1fr 300px; gap:32px; align-items:center; margin-top:34px; }
+  .maths { list-style:none; display:grid; gap:12px; margin-top:14px; }
+  .maths li { border-left:3px solid var(--warm); padding:2px 0 2px 14px; }
+  .maths code { display:block; font:16px/1.6 "Cambria Math",Cambria,serif; color:var(--accent); }
+
+  svg.art { display:block; width:100%; height:auto; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  svg.art text { font:13px system-ui,"Segoe UI",sans-serif; fill:var(--muted); }
+  .ink { fill:none; stroke:var(--line); stroke-width:2; }
+  .path { fill:none; stroke:var(--accent); stroke-width:2.5; stroke-linecap:round; }
+  .dot { fill:var(--accent); }
+  .hot { fill:var(--warm); }
+  figcaption { color:var(--muted); font-size:13px; margin-top:8px; }
+
+  .meta { color:var(--muted); font-size:14px; margin-top:4px; }
+  ul.bullets { padding-left:20px; margin-top:14px; }
+  ul.bullets li { margin-bottom:7px; }
+  .grid { display:grid; gap:26px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px; box-shadow:0 4px 18px rgba(28,21,19,.06); }
+  .card figure { margin-top:18px; }
+  .card svg.art { background:var(--bg); }
+  .summary { margin-top:14px; }
+  .story dt { color:var(--warm); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:1px; margin-top:16px; }
+  .flow { display:flex; flex-wrap:wrap; gap:8px 26px; list-style:none; margin-top:20px; }
+  .flow li { position:relative; border:1px solid var(--line); border-radius:40px; padding:5px 13px; font-size:13px; animation:pulse 6s infinite; }
+  .flow li + li::before { content:"\2192"; position:absolute; left:-20px; color:var(--muted); }
+  .flow li:nth-child(2) { animation-delay:1.2s; }
+  .flow li:nth-child(3) { animation-delay:2.4s; }
+  .flow li:nth-child(4) { animation-delay:3.6s; }
+  .flow li:nth-child(5) { animation-delay:4.8s; }
+  @keyframes pulse { 0%,22%,100% { border-color:var(--line); background:transparent; } 8% { border-color:var(--accent); background:var(--soft); } }
+  .tags { display:flex; flex-wrap:wrap; gap:7px; list-style:none; margin-top:16px; }
+  .tags li { background:var(--soft); border-radius:6px; padding:3px 10px; font-size:13px; }
+  #skills dl { display:grid; grid-template-columns:170px 1fr; gap:4px 20px; }
+  #skills dt { font-weight:600; padding-top:3px; }
+  #skills dd .tags { margin:0 0 14px; }
+  .rows { list-style:none; border-left:2px solid var(--accent); padding-left:22px; }
+  .rows li { position:relative; padding:12px 0; }
+  .rows li::before { content:""; position:absolute; left:-29px; top:20px; width:12px; height:12px; border-radius:50%; background:var(--bg); border:3px solid var(--accent); }
+  .rows strong { display:block; }
+  .rows span { color:var(--muted); font-size:14px; }
+  .contact { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); list-style:none; margin-top:24px; }
+  .contact a { display:block; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; text-decoration:none; color:var(--text); }
+  .contact a:hover { border-color:var(--accent); }
+  .contact small { display:block; color:var(--muted); }
+  footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font-size:14px; }
+
+  @media (max-width:720px) {
+    nav .name { display:none; }
+    .hero { padding:40px 22px 48px; flex-direction:column-reverse; align-items:flex-start; gap:26px; }
+    .photo { width:180px; height:210px; }
+    .stats { grid-template-columns:1fr 1fr; }
+    .split { grid-template-columns:1fr; }
+    .card { padding:20px; }
+    #skills dl { grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion:reduce) { .flow li { animation:none; } html { scroll-behavior:auto; } }
+
+  /* editorial style */
+  h1,h2,h3,.stats b,.role,nav .name { font-family:"Playfair Display",Georgia,"Times New Roman",serif; }
+  header { border-bottom:3px double var(--text); }
+  nav ul a { text-transform:uppercase; letter-spacing:.4px; font-size:11px; }
+  @media (max-width:860px) { nav .name { display:none; } }
+  .wrap { max-width:980px; }
+  h1 { font-size:clamp(52px,11vw,104px); line-height:.95; letter-spacing:-.035em; }
+  .role { font-style:italic; font-weight:400; font-size:clamp(22px,4vw,32px); margin:14px 0 22px; }
+  .lead { font-family:Georgia,serif; font-size:21px; line-height:1.55; }
+  .band { border-bottom:1px solid var(--text); }
+  .photo { border-radius:0; border:1px solid var(--text); box-shadow:16px 16px 0 var(--accent); height:330px; }
+  .buttons { margin-top:32px; }
+  .btn { border-radius:0; text-transform:uppercase; letter-spacing:1px; font-size:13px; }
+  .stats { gap:0; }
+  .stats li { border-top:0; border-left:1px solid var(--line); padding:4px 18px; }
+  .stats li:first-child { border-left:0; padding-left:0; }
+  .stats b { font-size:46px; font-weight:400; font-style:italic; color:var(--accent); line-height:1.1; white-space:nowrap; }
+  section { border-top:1px solid var(--text); }
+  h2 { font-size:clamp(34px,6vw,54px); line-height:1.08; font-weight:400; letter-spacing:-.02em; margin-bottom:34px; }
+  h2::before { content:counter(sec,decimal-leading-zero); display:block; color:var(--accent); font:700 13px system-ui,sans-serif; letter-spacing:2px; margin:0 0 8px; }
+  h3 { font-size:28px; font-weight:400; line-height:1.2; }
+  #about .wrap > p:first-of-type { font:22px/1.55 Georgia,serif; }
+  #about .wrap > p:first-of-type::first-letter { float:left; font-size:66px; line-height:.9; padding:4px 10px 0 0; color:var(--accent); }
+  .grid { gap:56px; }
+  .card { background:transparent; border:0; border-top:4px solid var(--text); border-radius:0; box-shadow:none; padding:22px 0 0; }
+  .card svg.art { background:var(--card); border-radius:0; }
+  svg.art, .contact a { border-radius:0; }
+  .flow li, .tags li { border-radius:0; }
+  .tags li { background:transparent; border:1px solid var(--line); }
+  .rows { border-left:0; padding-left:0; }
+  .rows li { border-bottom:1px solid var(--line); padding:18px 0; }
+  .rows li::before { display:none; }
+  .rows strong { font:21px/1.35 Georgia,serif; }
+  @media (max-width:720px) {
+    .photo { width:190px; height:230px; box-shadow:10px 10px 0 var(--accent); }
+    .stats { gap:18px 0; }
+    .stats li, .stats li:first-child { padding:0 12px; }
+    .stats b { font-size:34px; }
+  }
+
+  /* circle photo, extra sections, motion */
+  .portrait { position:relative; flex:none; width:300px; height:300px; padding:12px; }
+  .portrait::before { content:""; position:absolute; inset:0; border-radius:50%; border:3px dashed var(--accent); animation:spin 28s linear infinite; }
+  .portrait .photo { display:block; width:100%; height:100%; border-radius:50%; border:4px solid var(--card); box-shadow:0 14px 34px rgba(28,21,19,.2); animation:float 6s ease-in-out infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @keyframes float { 50% { transform:translateY(-8px); } }
+  .typing { min-height:1.6em; margin:-12px 0 18px; font:17px Consolas,"Courier New",monospace; color:var(--muted); }
+  .typing::after { content:"|"; color:var(--accent); animation:blink 1s step-end infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .progress { position:fixed; left:0; top:0; height:3px; width:0; background:var(--accent); z-index:20; }
+  .areas { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+  .area { border:1px solid var(--line); background:var(--card); padding:22px; transition:transform .25s,border-color .25s; }
+  .area:hover { transform:translateY(-6px); border-color:var(--accent); }
+  .area h3 { font-size:22px; margin:12px 0 8px; }
+  .area svg { width:54px; height:54px; fill:none; stroke:var(--accent); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+  .area svg .draw { stroke-dasharray:6 5; animation:march 1.6s linear infinite; }
+  @keyframes march { to { stroke-dashoffset:-22; } }
+  .more { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); list-style:none; }
+  .more a { display:block; height:100%; border-top:3px solid var(--text); padding:12px 0; text-decoration:none; color:var(--text); transition:border-color .2s,padding .2s; }
+  .more a:hover { border-color:var(--accent); padding-left:10px; }
+  .more strong { display:block; font:20px Georgia,serif; }
+  .more span { color:var(--muted); font-size:14px; }
+  .marquee { overflow:hidden; border-top:1px solid var(--text); border-bottom:1px solid var(--text); padding:12px 0; white-space:nowrap; }
+  .marquee div { display:inline-block; animation:slide 30s linear infinite; font:italic 22px Georgia,serif; }
+  .marquee span { margin-right:36px; }
+  .marquee span::after { content:"\2022"; color:var(--accent); margin-left:36px; }
+  @keyframes slide { to { transform:translateX(-50%); } }
+  .js .reveal { opacity:0; transform:translateY(26px); transition:opacity .7s,transform .7s; }
+  .js .reveal.in { opacity:1; transform:none; }
+  @media (max-width:720px) { .portrait { width:220px; height:220px; } .portrait .photo { width:100%; height:100%; box-shadow:none; } }
+  @media (prefers-reduced-motion:reduce) { .portrait::before,.portrait .photo,.marquee div,.area svg .draw,.typing::after { animation:none; } }
+  @media print { .js .reveal { opacity:1; transform:none; } }
+  .more li > div { height:100%; border-top:3px solid var(--accent); padding:12px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="name" href="#home">Ashish Lahire</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="band" id="home">
+  <svg class="band-bg" viewBox="0 0 960 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#8b1e2d" stroke-opacity=".13" stroke-width="1.5"><ellipse cx="760" cy="230" rx="50" ry="28" transform="rotate(-18 760 230)"/><ellipse cx="760" cy="230" rx="112" ry="64" transform="rotate(-18 760 230)"/><ellipse cx="760" cy="230" rx="174" ry="100" transform="rotate(-18 760 230)"/><ellipse cx="760" cy="230" rx="236" ry="136" transform="rotate(-18 760 230)"/><ellipse cx="760" cy="230" rx="298" ry="172" transform="rotate(-18 760 230)"/><ellipse cx="760" cy="230" rx="360" ry="208" transform="rotate(-18 760 230)"/><ellipse cx="760" cy="230" rx="422" ry="244" transform="rotate(-18 760 230)"/><ellipse cx="760" cy="230" rx="484" ry="280" transform="rotate(-18 760 230)"/><ellipse cx="760" cy="230" rx="546" ry="316" transform="rotate(-18 760 230)"/><ellipse cx="760" cy="230" rx="608" ry="352" transform="rotate(-18 760 230)"/><ellipse cx="760" cy="230" rx="670" ry="388" transform="rotate(-18 760 230)"/><ellipse cx="760" cy="230" rx="732" ry="424" transform="rotate(-18 760 230)"/></g><path d="M80 40 C300 90 420 300 620 250 S740 232 760 230" fill="none" stroke="#b7791f" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="4 7"/><circle r="6" fill="#b7791f" fill-opacity=".8"><animateMotion path="M80 40 C300 90 420 300 620 250 S740 232 760 230" dur="7s" repeatCount="indefinite"/></circle><path d="M940 420 C900 300 700 320 720 260 S750 232 760 230" fill="none" stroke="#b7791f" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="4 7"/><circle r="6" fill="#b7791f" fill-opacity=".8"><animateMotion path="M940 420 C900 300 700 320 720 260 S750 232 760 230" dur="9s" repeatCount="indefinite"/></circle><path d="M240 430 C360 250 560 340 660 250 S740 230 760 230" fill="none" stroke="#b7791f" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="4 7"/><circle r="6" fill="#b7791f" fill-opacity=".8"><animateMotion path="M240 430 C360 250 560 340 660 250 S740 230 760 230" dur="11s" repeatCount="indefinite"/></circle></svg>
+  <div class="hero wrap">
+    <div class="hero-text">
+    <h1>Ashish Lahire</h1>
+    <div class="role">AI/ML Engineer</div>
+    <p class="typing" aria-hidden="true">LLM agents and RAG systems</p>
+    <p class="lead">I build end-to-end AI systems that work reliably in the real world, from data pipelines and ML models to production backends.</p>
+    <p class="highlight">Team Lead on award-winning AI projects for FedEx and the Government of Andhra Pradesh.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#projects">View my work</a>
+      <!-- Put your resume PDF next to this file and name it resume.pdf -->
+      <a class="btn" href="resume.pdf" download="Ashish-Lahire-Resume.pdf">Download resume</a>
+      <a class="btn" href="#contact">Contact me</a>
+    </div>
+    </div>
+    <div class="portrait"><img class="photo" src="photo.jpg" width="600" height="600" alt="Ashish Lahire speaking at a podium"></div>
+  </div>
+  </div>
+
+  <div>
+    <ul class="stats wrap" aria-label="My work in numbers">
+      <li><b>55,000+</b>Anganwadi Centres covered by LastMile AI</li>
+      <li><b>12</b>Indian languages in Pramaan</li>
+      <li><b>12-point</b>check across 4 trade documents</li>
+      <li><b>Top 3</b>startups, Govt. of Andhra Pradesh</li>
+    </ul>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div><span>Python</span><span>FastAPI</span><span>RAG</span><span>LangGraph</span><span>Computer Vision</span><span>OCR</span><span>PyTorch</span><span>XGBoost</span><span>PostgreSQL</span><span>GeoPandas</span><span>OpenCV</span><span>Time-Series Forecasting</span><span>Python</span><span>FastAPI</span><span>RAG</span><span>LangGraph</span><span>Computer Vision</span><span>OCR</span><span>PyTorch</span><span>XGBoost</span><span>PostgreSQL</span><span>GeoPandas</span><span>OpenCV</span><span>Time-Series Forecasting</span></div></div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About me</h2>
+      <p>I’m an AI/ML engineer with a Master’s in Mathematics and a minor in Data Science &amp; Machine Learning from IIT Mandi.</p>
+      <p>At YellowSense Technologies, I led teams building AI systems for real clients: a trade-document verification engine for the FedEx SMART Center at IIT Madras, a supply-chain platform for the Government of Andhra Pradesh, and a fingerprint quality-check tool for UIDAI.</p>
+      <p>I care most about AI that is accurate, well-tested and genuinely useful, especially in areas where mistakes matter, like government services, security and logistics. I enjoy turning messy real-world problems into working products, and explaining them clearly to the people who use them.</p>
+      <ul class="facts" aria-label="Quick facts">
+        <li>Maharashtra, India</li>
+        <li>M.Sc. Mathematics · Minor in Data Science &amp; ML, IIT Mandi</li>
+        <li>Winning team, IIT Madras FedEx SMART Center Demo Day</li>
+        <li>Top 3 Startups, Government of Andhra Pradesh (IndiaAI 2026)</li>
+        <li>Pitched to a jury of 25 CXOs at ApexCXO Connect, Mumbai</li>
+      </ul>
+      <div class="split">
+        <div>
+          <h3>How my mathematics shows up in my work</h3>
+          <ul class="maths" style="margin-top:14px">
+            <li><strong>Linear algebra:</strong> comparing text as vectors to match notices and documents.<code>cos(u, v) = u&middot;v / (&#8214;u&#8214; &#8214;v&#8214;)</code></li>
+            <li><strong>Probability and statistics:</strong> delay-risk scoring and demand forecasting.<code>P(&theta; | D) &prop; P(D | &theta;) P(&theta;)</code></li>
+            <li><strong>Optimisation:</strong> training models by reducing their error step by step.<code>&theta; &larr; &theta; &minus; &eta; &nabla;L(&theta;)</code></li>
+          </ul>
+        </div>
+        <figure><svg class="art" viewBox="0 0 300 290" role="img" aria-label="A point stepping down contour lines to the minimum"><ellipse class="ink" cx="190" cy="170" rx="26" ry="14" transform="rotate(-25 190 170)"/><ellipse class="ink" cx="190" cy="170" rx="58" ry="31" transform="rotate(-25 190 170)"/><ellipse class="ink" cx="190" cy="170" rx="92" ry="50" transform="rotate(-25 190 170)"/><ellipse class="ink" cx="190" cy="170" rx="128" ry="70" transform="rotate(-25 190 170)"/><ellipse class="ink" cx="190" cy="170" rx="166" ry="91" transform="rotate(-25 190 170)"/><path class="path" d="M40 50 L96 160 L120 120 L148 182 L162 152 L176 176 L190 170"/><circle class="hot" r="6"><animateMotion path="M40 50 L96 160 L120 120 L148 182 L162 152 L176 176 L190 170" dur="6s" begin="0s" repeatCount="indefinite"/></circle><circle class="dot" cx="190" cy="170" r="5"/><text x="200" y="164">minimum</text><text x="30" y="36">start</text></svg><figcaption>Gradient descent: each step moves the model towards lower error.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="focus">
+    <div class="wrap">
+      <h2>What I work on</h2>
+      <div class="areas">
+        <div class="area"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h20l8 8v28H10z M30 6v8h8"/><path class="draw" d="M16 22h16M16 29h16M16 36h10"/></svg><h3>Document AI</h3><p>Reading notices and trade documents with OCR, then cross-checking them and explaining each flag.</p></div>
+        <div class="area"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="12" r="5"/><circle cx="38" cy="14" r="5"/><circle cx="24" cy="38" r="5"/><path class="draw" d="M15 13h18M13 17l8 17M35 19l-8 15"/></svg><h3>Retrieval and agents</h3><p>Hybrid search, RAG and LangGraph multi-agent workflows that bring the right evidence to an answer.</p></div>
+        <div class="area"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24s7-13 20-13 20 13 20 13-7 13-20 13S4 24 4 24z"/><circle class="draw" cx="24" cy="24" r="7"/></svg><h3>Computer vision</h3><p>Fingerprint quality checks and image preprocessing for contactless authentication.</p></div>
+        <div class="area"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 6v36h36"/><path d="M10 34l8-9 7 5 7-11"/><path class="draw" d="M32 19l10-10"/></svg><h3>Forecasting and risk</h3><p>Demand forecasting and delay-risk scoring for supply chains and ports.</p></div>
+      </div>
+      <p style="margin-top:22px">I’m especially interested in agentic workflows, retrieval, low-latency inference and applied computer vision.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <h3>AI/ML Engineer, YellowSense Technologies</h3>
+      <div class="meta">May 2026 – January 2027</div>
+      <ul class="bullets">
+        <li><strong>FedEx:</strong> Team Lead for TradeVerify AI, a trade-document verification engine. Our team was among the winners at the IIT Madras FedEx SMART Center Demo Day.</li>
+        <li><strong>Government of Andhra Pradesh:</strong> Team Lead for LastMile AI, a nutrition supply-chain platform. Selected among the Top 3 Startups (IndiaAI 2026).</li>
+        <li><strong>UIDAI:</strong> Built a fingerprint quality-check tool, image preprocessing and ISO/IEC 19794-4 template export for contactless fingerprint authentication.</li>
+        <li><strong>Maritime:</strong> Built a LangGraph multi-agent platform for cargo forecasting and vessel tracking.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>TradeVerify AI: Trade Document Verification</h3>
+          <div class="meta">Team Lead · Winning team, FedEx SMART Center, IIT Madras</div>
+          <figure><svg class="art" viewBox="0 0 640 150" role="img" aria-label="Four trade documents being scanned, with one mismatch flagged"><rect class="ink" x="30" y="22" width="115" height="88" rx="6"/><line class="ink" x1="44" y1="40" x2="131" y2="40"/><line class="ink" x1="44" y1="56" x2="131" y2="56"/><line class="ink" x1="44" y1="72" x2="131" y2="72"/><line class="ink" x1="44" y1="88" x2="131" y2="88"/><text x="87" y="132" text-anchor="middle">Invoice</text><rect class="ink" x="185" y="22" width="115" height="88" rx="6"/><line class="ink" x1="199" y1="40" x2="286" y2="40"/><line class="ink" x1="199" y1="56" x2="286" y2="56"/><line class="ink" x1="199" y1="72" x2="286" y2="72"/><line class="ink" x1="199" y1="88" x2="286" y2="88"/><text x="242" y="132" text-anchor="middle">Packing list</text><rect class="ink" x="340" y="22" width="115" height="88" rx="6"/><line class="ink" x1="354" y1="40" x2="441" y2="40"/><line class="ink" x1="354" y1="56" x2="441" y2="56"/><line class="ink" x1="354" y1="72" x2="441" y2="72"/><line class="ink" x1="354" y1="88" x2="441" y2="88"/><text x="397" y="132" text-anchor="middle">Bill of lading</text><rect class="ink" x="495" y="22" width="115" height="88" rx="6"/><line class="ink" x1="509" y1="40" x2="596" y2="40"/><line class="ink" x1="509" y1="56" x2="596" y2="56"/><line class="ink" x1="509" y1="72" x2="596" y2="72"/><line class="ink" x1="509" y1="88" x2="596" y2="88"/><text x="552" y="132" text-anchor="middle">Letter of credit</text><line x1="0" x2="0" y1="14" y2="118" stroke="#8b1e2d" stroke-width="3"><animate attributeName="x1" values="20;620;20" dur="7s" begin="0s" repeatCount="indefinite"/><animate attributeName="x2" values="20;620;20" dur="7s" begin="0s" repeatCount="indefinite"/></line><circle class="hot" cx="455" cy="72" r="7"><animate attributeName="r" values="4;10;4" dur="1.6s" begin="0s" repeatCount="indefinite"/></circle></svg></figure>
+          <dl class="story">
+            <dt>Problem</dt><dd>Every export shipment comes with an invoice, packing list, bill of lading and letter of credit, prepared by different parties. Checking them by hand is slow, and altered amounts, mismatched quantities or restricted destinations are easy to miss.</dd>
+            <dt>What we built</dt><dd>A system that reads these documents offline, without cloud AI, and cross-checks values, weights, packages, parties, ports and dates. It looks for signs of tampering and screens for sanctions and trade-rule risks. Exporters upload through their own portal; customs officers review, hold or clear shipments, with actions recorded in an audit log.</dd>
+            <dt>Result</dt><dd>A working demo from upload to officer decision, with the reason behind each flag. In a sample test it caught an invoice $20,800 over the letter of credit limit and a 20-package mismatch. Anything it cannot read is marked “Not checked” instead of being passed.</dd>
+          </dl>
+          <ol class="flow" aria-label="How it works"><li>4 trade documents</li><li>OCR</li><li>Embeddings</li><li>12-point check</li><li>Flags for review</li></ol>
+          <ul class="tags" aria-label="Tech"><li>Python</li><li>FastAPI</li><li>OCR</li><li>Sentence Transformers</li><li>BM25</li><li>PostgreSQL</li></ul>
+        </article>
+
+        <article class="card">
+          <h3>LastMile AI: Nutrition Supply Chain Platform</h3>
+          <div class="meta">Team Lead · Top 3 Startups, Government of Andhra Pradesh</div>
+          <figure><svg class="art" viewBox="0 0 640 150" role="img" aria-label="A delivery moving along a route with one centre at risk of delay"><path class="ink" d="M50 100 C130 20 200 130 290 80 S450 30 590 90" stroke-dasharray="6 6"/><rect class="dot" x="43" y="93" width="14" height="14" rx="3"/><rect class="dot" x="168" y="70" width="14" height="14" rx="3"/><rect class="dot" x="283" y="73" width="14" height="14" rx="3"/><rect class="dot" x="428" y="45" width="14" height="14" rx="3"/><rect class="dot" x="583" y="83" width="14" height="14" rx="3"/><circle class="hot" cx="435" cy="52" r="12" fill-opacity=".3"><animate attributeName="r" values="9;20;9" dur="2s" begin="0s" repeatCount="indefinite"/></circle><circle class="hot" r="8"><animateMotion path="M50 100 C130 20 200 130 290 80 S450 30 590 90" dur="8s" begin="0s" repeatCount="indefinite"/></circle><text x="30" y="135">Warehouse</text><text x="435" y="24" text-anchor="middle">delay risk</text><text x="610" y="135" text-anchor="end">Anganwadi centre</text></svg></figure>
+          <dl class="story">
+            <dt>Problem</dt><dd>The Andhra Pradesh Women Development &amp; Child Welfare Department had no single view of whether food supplies were reaching its 55,000+ Anganwadi centres on time and in full.</dd>
+            <dt>What I did</dt><dd>Integrated four official datasets; built supply tracking from state to centre, stock run-out alerts, receipt confirmation and pay-on-proof; added an XGBoost delay-prediction model (accuracy improved from 65.9% to 69.9%), live vehicle tracking and a Telugu app for workers; and cut most page loads to 1–2 seconds.</dd>
+            <dt>Result</dt><dd>A working proof of concept on the department’s data (55,634 centres, about 8 lakh shipments) that shows where supplies are stuck, which centres are out of stock and which suppliers are underperforming.</dd>
+          </dl>
+          <ol class="flow" aria-label="How it works"><li>Location data</li><li>Validation</li><li>Delay risk and demand</li><li>Route plan</li></ol>
+          <ul class="tags" aria-label="Tech"><li>Python</li><li>FastAPI</li><li>GeoPandas</li><li>XGBoost</li><li>Scikit-Learn</li><li>PostgreSQL</li></ul>
+        </article>
+
+        <article class="card">
+          <h3>Pramaan: Multilingual Fake-Notice Verification</h3>
+          <div class="meta">Team Lead · Nasscom × Fujitsu Research India challenge</div>
+          <figure><svg class="art" viewBox="0 0 640 150" role="img" aria-label="A new message being matched to the closest known scams"><circle class="dot" cx="360" cy="40" r="4" fill-opacity=".45"/><circle class="dot" cx="392" cy="62" r="4" fill-opacity=".45"/><circle class="dot" cx="418" cy="34" r="4" fill-opacity=".45"/><circle class="dot" cx="380" cy="92" r="4" fill-opacity=".45"/><circle class="dot" cx="445" cy="75" r="4" fill-opacity=".45"/><circle class="dot" cx="350" cy="70" r="4" fill-opacity=".45"/><circle class="dot" cx="520" cy="110" r="4" fill-opacity=".45"/><circle class="dot" cx="548" cy="88" r="4" fill-opacity=".45"/><circle class="dot" cx="570" cy="118" r="4" fill-opacity=".45"/><circle class="dot" cx="505" cy="125" r="4" fill-opacity=".45"/><circle class="dot" cx="250" cy="115" r="4" fill-opacity=".45"/><circle class="dot" cx="225" cy="95" r="4" fill-opacity=".45"/><circle class="dot" cx="600" cy="40" r="4" fill-opacity=".45"/><circle class="dot" cx="575" cy="30" r="4" fill-opacity=".45"/><line class="path" x1="110" y1="75" x2="360" y2="40" stroke-opacity="0"><animate attributeName="stroke-opacity" values="0;0;.8;0" dur="5s" begin="0.0s" repeatCount="indefinite"/></line><line class="path" x1="110" y1="75" x2="392" y2="62" stroke-opacity="0"><animate attributeName="stroke-opacity" values="0;0;.8;0" dur="5s" begin="0.3s" repeatCount="indefinite"/></line><line class="path" x1="110" y1="75" x2="350" y2="70" stroke-opacity="0"><animate attributeName="stroke-opacity" values="0;0;.8;0" dur="5s" begin="0.6s" repeatCount="indefinite"/></line><circle class="hot" cx="110" cy="75" r="9"><animate attributeName="r" values="7;11;7" dur="2s" begin="0s" repeatCount="indefinite"/></circle><text x="110" y="108" text-anchor="middle">new message</text><text x="400" y="132" text-anchor="middle">closest known scam</text></svg></figure>
+          <dl class="story">
+            <dt>Problem</dt><dd>Fake government notices, job offers and “digital arrest” messages spread on WhatsApp in many Indian languages, and the same scams keep returning in new words.</dd>
+            <dt>What we built</dt><dd>A tool that checks a document, message or voice note against PIB fact-checks and official circulars and looks for signs of forgery. It explains its verdict with evidence, replies in 12 languages and says “unverified” when the evidence is not decisive.</dd>
+            <dt>Result</dt><dd>In tests, it matched 79 of 105 fake claims (75%) across 7 languages to the right known scam, and wrongly flagged none of 15 true claims. A working prototype, not yet piloted.</dd>
+          </dl>
+          <ol class="flow" aria-label="How it works"><li>Notice or voice note</li><li>OCR / speech-to-text</li><li>Forensic rules</li><li>Hybrid search</li><li>Verdict</li></ol>
+          <ul class="tags" aria-label="Tech"><li>Python</li><li>FastAPI</li><li>React</li><li>Gemini</li><li>Ollama</li><li>Whisper</li><li>HDBSCAN</li></ul>
+        </article>
+
+        <article class="card">
+          <h3>Contactless Fingerprint Authentication (UIDAI)</h3>
+          <figure><svg class="art" viewBox="0 0 640 150" role="img" aria-label="A fingerprint being scanned"><path class="path" d="M308 140 C308 121 332 121 332 140" stroke-opacity=".7"/><path class="path" d="M292 140 C292 96 348 96 348 140" stroke-opacity=".7"/><path class="path" d="M276 140 C276 71 364 71 364 140" stroke-opacity=".7"/><path class="path" d="M260 140 C260 47 380 47 380 140" stroke-opacity=".7"/><path class="path" d="M244 140 C244 22 396 22 396 140" stroke-opacity=".7"/><path class="path" d="M228 140 C228 -2 412 -2 412 140" stroke-opacity=".7"/><line x1="200" x2="440" y1="20" y2="20" stroke="#b7791f" stroke-width="3"><animate attributeName="y1" values="14;138;14" dur="4s" begin="0s" repeatCount="indefinite"/><animate attributeName="y2" values="14;138;14" dur="4s" begin="0s" repeatCount="indefinite"/></line><text x="180" y="80" text-anchor="end">blur, brightness, glare</text><text x="460" y="80">ISO template</text></svg></figure>
+          <p class="summary">A solution that turns a smartphone camera into a secure, spoof-resistant fingerprint reader.</p>
+          <ul class="bullets">
+            <li>Built a quality-check tool scoring fingerprint images for blur, brightness and glare.</li>
+            <li>Compared contact and contactless fingerprints using SSIM, ORB and SIFT.</li>
+            <li>Implemented ISO/IEC 19794-4 template export and contact-fingerprint preprocessing.</li>
+          </ul>
+          <ol class="flow" aria-label="How it works"><li>Phone camera</li><li>Quality check</li><li>Preprocessing</li><li>ISO template</li></ol>
+          <ul class="tags" aria-label="Tech"><li>Python</li><li>OpenCV</li><li>Streamlit</li></ul>
+        </article>
+
+        <article class="card">
+          <h3>Maritime Cargo Forecasting Platform</h3>
+          <figure><svg class="art" viewBox="0 0 640 150" role="img" aria-label="Past cargo volume followed by a forecast"><path class="ink" d="M390 15 V130"/><path class="path" d="M30 105 L70 80 L110 96 L150 62 L190 85 L230 55 L270 76 L310 48 L350 66 L390 45"/><path d="M390 45 C440 30 520 30 610 14 L610 82 C520 78 440 62 390 45 Z" fill="#b7791f" fill-opacity=".14"/><path d="M390 45 L430 60 L470 38 L510 56 L550 34 L610 46" fill="none" stroke="#b7791f" stroke-width="2.5" stroke-dasharray="7 6"><animate attributeName="stroke-dashoffset" values="26;0" dur="1.4s" begin="0s" repeatCount="indefinite"/></path><circle class="hot" r="6"><animateMotion path="M30 105 L70 80 L110 96 L150 62 L190 85 L230 55 L270 76 L310 48 L350 66 L390 45 L430 60 L470 38 L510 56 L550 34 L610 46" dur="8s" begin="0s" repeatCount="indefinite"/></circle><text x="30" y="135">past cargo</text><text x="610" y="135" text-anchor="end">forecast</text></svg></figure>
+          <p class="summary">A multi-agent AI platform that helps ports forecast cargo demand and track vessels.</p>
+          <ul class="bullets">
+            <li>LangGraph multi-agent system for vessel tracking, cargo forecasting and anomaly alerts.</li>
+            <li>Forecasting with TFT, PatchTST, XGBoost and Prophet on live AIS, weather and commodity data.</li>
+          </ul>
+          <ol class="flow" aria-label="How it works"><li>AIS, weather, commodity data</li><li>Agents</li><li>Forecast</li><li>Alerts</li></ol>
+          <ul class="tags" aria-label="Tech"><li>Python</li><li>LangGraph</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="wrap">
+      <h2>Achievements and leadership</h2>
+      <ul class="rows">
+        <li><strong>Winning team, IIT Madras FedEx SMART Center Demo Day</strong><span>Team Lead</span></li>
+        <li><strong>Top 3 Startups, Government of Andhra Pradesh, IndiaAI 2026</strong><span>Team Lead</span></li>
+        <li><strong>ApexCXO Connect: AI Edition, Mumbai (Dec 2026)</strong><span>Pitched contactless fingerprint authentication to a jury of 25 CXOs</span></li>
+        <li><strong>IDC IT Security Summit India, Hyderabad (2026)</strong><span>Led our company’s exhibit at a summit of 100+ CISOs</span></li>
+        <li><strong>Digital Healthcare Solutions Bootcamp, IIT Indore (Dec 2026)</strong><span>Led team participation; medical device regulation and clinical AI</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <dl>
+        <dt>Languages</dt>
+        <dd><ul class="tags"><li>Python</li><li>SQL</li><li>JavaScript</li></ul></dd>
+        <dt>AI / ML</dt>
+        <dd><ul class="tags"><li>Machine Learning</li><li>Deep Learning</li><li>NLP</li><li>Computer Vision</li><li>OCR</li><li>Time-Series Forecasting</li><li>LLMs</li><li>RAG</li><li>Multi-Agent Systems (LangGraph)</li></ul></dd>
+        <dt>Backend &amp; Data</dt>
+        <dd><ul class="tags"><li>FastAPI</li><li>PostgreSQL</li><li>SQLite</li><li>Pandas</li><li>GeoPandas</li><li>PyTorch</li><li>Scikit-Learn</li><li>OpenCV</li><li>Pytest</li><li>Git</li></ul></dd>
+        <dt>Soft skills</dt>
+        <dd><ul class="tags"><li>Presentation</li><li>Team Leadership</li><li>Stakeholder Communication</li></ul></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <ul class="rows">
+        <li><strong>Minor in Data Science and Machine Learning (CCE)</strong><span>Indian Institute of Technology Mandi, 2026</span></li>
+        <li><strong>Master of Science in Mathematics</strong><span>Abasaheb Garware College, Pune, 2024</span></li>
+        <li><strong>Bachelor of Science</strong><span>S.S.G.M. College, Kopargaon, 2022</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap">
+      <h2>Certifications and training</h2>
+      <ul class="rows">
+        <li><strong>Cybersecurity &amp; Digital Forensics in the Age of Agentic AI</strong><span>IIIT Pune and IIT Bombay (5 days), Dec 2026</span></li>
+        <li><strong>AI and ML with Deep Learning</strong><span>Aavhan, IIT Bombay</span></li>
+        <li><strong>AI and ML for Geodata Analysis</strong><span>ISRO, Dehradun</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>I’m open to AI/ML engineering roles and collaborations. Feel free to reach out.</p>
+      <ul class="contact">
+        <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ashishlahire12@gmail.com" target="_blank" rel="noopener"><small>Email · write in Gmail ↗</small>ashishlahire12@gmail.com</a></li>
+        <li><a href="tel:+919922999125"><small>Phone · tap to call</small>+91 9922999125</a></li>
+        <li><a href="https://linkedin.com/in/ashish-lahire-186111256" target="_blank" rel="noopener"><small>LinkedIn · view profile ↗</small>linkedin.com/in/ashish-lahire-186111256</a></li>
+        <li><a href="https://github.com/AshishLahire" target="_blank" rel="noopener"><small>GitHub · see my code ↗</small>github.com/AshishLahire</a></li>
+        <li><a href="https://leetcode.com/u/ashish_lahire" target="_blank" rel="noopener"><small>LeetCode · see my practice ↗</small>leetcode.com/u/ashish_lahire</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Ashish Lahire</div>
+</footer>
+
+<script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("svg").forEach(function (v) { v.pauseAnimations(); });</script>
+<div class="progress" aria-hidden="true"></div>
+<script>
+(function () {
+  var bar = document.querySelector('.progress');
+  addEventListener('scroll', function () {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max ? h.scrollTop / max * 100 : 0) + '%';
+  }, { passive: true });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) return;
+
+  document.documentElement.classList.add('js');
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('section h2, .card, .area, .more li, .rows li, .contact li, .split, .facts li').forEach(function (el) {
+    el.classList.add('reveal'); seen.observe(el);
+  });
+
+  var count = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      count.unobserve(e.target);
+      var el = e.target, text = el.textContent, m = text.match(/\d[\d,]*/);
+      if (!m) return;
+      var end = +m[0].replace(/,/g, ''), start = null;
+      requestAnimationFrame(function step(t) {
+        start = start || t;
+        var k = Math.min((t - start) / 1200, 1);
+        el.textContent = text.replace(m[0], Math.round(end * k).toLocaleString('en-US'));
+        if (k < 1) requestAnimationFrame(step);
+      });
+    });
+  });
+  document.querySelectorAll('.stats b').forEach(function (el) { count.observe(el); });
+
+  var words = ['LLM agents and RAG systems', 'Document AI', 'Computer vision', 'Mathematics \u2192 machine learning'];
+  var box = document.querySelector('.typing'), w = 0, n = words[0].length, back = true;
+  (function type() {
+    n += back ? -1 : 1;
+    box.textContent = words[w].slice(0, n);
+    var wait = back ? 35 : 70;
+    if (back && n === 0) { back = false; w = (w + 1) % words.length; }
+    else if (!back && n === words[w].length) { back = true; wait = 1800; }
+    setTimeout(type, wait);
+  })();
+})();
+</script>
+</body>
+</html>
