@@ -204,6 +204,10 @@
     .rows { display:grid; grid-template-columns:1fr 1fr; column-gap:40px; }
     .card p, .story dd, .bullets li { max-width:92ch; }
   }
+
+  .quote { text-align:center; padding:56px 22px; border-top:1px solid var(--text); background:var(--card); }
+  .quote blockquote { max-width:900px; margin:0 auto; font:italic clamp(22px,3vw,34px)/1.4 "Playfair Display",Georgia,serif; color:var(--accent); }
+  .quote figcaption { margin-top:14px; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -282,6 +286,8 @@
     </div>
   </section>
 
+  <figure class="quote"><blockquote>“Mathematics, rightly viewed, possesses not only truth, but supreme beauty.”</blockquote><figcaption>Bertrand Russell</figcaption></figure>
+
   <section id="focus">
     <div class="wrap">
       <h2>What I work on</h2>
@@ -294,6 +300,8 @@
       <p style="margin-top:22px">I’m especially interested in agentic workflows, retrieval, low-latency inference and applied computer vision.</p>
     </div>
   </section>
+
+  <figure class="quote"><blockquote>“Probability theory is nothing but common sense reduced to calculation.”</blockquote><figcaption>Pierre-Simon Laplace</figcaption></figure>
 
   <section id="experience">
     <div class="wrap">
@@ -308,6 +316,8 @@
       </ul>
     </div>
   </section>
+
+  <figure class="quote"><blockquote>“All models are wrong, but some are useful.”</blockquote><figcaption>George Box, statistician</figcaption></figure>
 
   <section id="projects">
     <div class="wrap">
@@ -393,6 +403,8 @@
     </div>
   </section>
 
+  <figure class="quote"><blockquote>“The Analytical Engine weaves algebraical patterns just as the Jacquard loom weaves flowers and leaves.”</blockquote><figcaption>Ada Lovelace, 1843</figcaption></figure>
+
   <section id="skills">
     <div class="wrap">
       <h2>Skills</h2>
@@ -431,6 +443,8 @@
     </div>
   </section>
 
+  <figure class="quote"><blockquote>“We can only see a short distance ahead, but we can see plenty there that needs to be done.”</blockquote><figcaption>Alan Turing, 1950</figcaption></figure>
+
   <section id="contact">
     <div class="wrap">
       <h2>Contact</h2>
@@ -465,7 +479,7 @@
   var seen = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('section h2, .card, .area, .more li, .rows li, .contact li, .split, .facts li').forEach(function (el) {
+  document.querySelectorAll('.quote blockquote, section h2, .card, .area, .more li, .rows li, .contact li, .split, .facts li').forEach(function (el) {
     el.classList.add('reveal'); seen.observe(el);
   });
 
